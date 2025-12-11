@@ -1,0 +1,242 @@
+{
+  "version": "1.0",
+  "last_updated": "2025-12-10T12:00:00Z",
+  "metrics": {
+    "settlement_likelihood": {
+      "enabled": true,
+      "base_score": 75,
+      "rules": [
+        {
+          "id": "sl-001",
+          "name": "Clear Coverage Boost",
+          "priority": 1,
+          "conditions": {
+            "operator": "AND",
+            "criteria": [
+              {
+                "field": "coverage.coverage_applicability",
+                "operator": "equals",
+                "value": "Applicable"
+              }
+            ]
+          },
+          "adjustment": {
+            "type": "add",
+            "value": 10
+          },
+          "enabled": true
+        },
+        {
+          "id": "sl-002",
+          "name": "Adequate Documentation",
+          "priority": 2,
+          "conditions": {
+            "operator": "AND",
+            "criteria": [
+              {
+                "field": "evidence.evidence_quality",
+                "operator": "greater_than",
+                "value": 6
+              }
+            ]
+          },
+          "adjustment": {
+            "type": "add",
+            "value": 5
+          },
+          "enabled": true
+        },
+        {
+          "id": "sl-003",
+          "name": "Disputed Liability",
+          "priority": 3,
+          "conditions": {
+            "operator": "AND",
+            "criteria": [
+              {
+                "field": "coverage.coverage_applicability",
+                "operator": "equals",
+                "value": "Not Applicable"
+              }
+            ]
+          },
+          "adjustment": {
+            "type": "subtract",
+            "value": 15
+          },
+          "enabled": true
+        },
+        {
+          "id": "sl-004",
+          "name": "Coverage Unclear (Multiple Parties)",
+          "priority": 4,
+          "conditions": {
+            "operator": "AND",
+            "criteria": [
+              {
+                "field": "coverage.coverage_applicability",
+                "operator": "equals",
+                "value": "Unclear"
+              }
+            ]
+          },
+          "adjustment": {
+            "type": "subtract",
+            "value": 10
+          },
+          "enabled": true
+        },
+        {
+          "id": "sl-005",
+          "name": "High Emotional Distress",
+          "priority": 5,
+          "conditions": {
+            "operator": "AND",
+            "criteria": [
+              {
+                "field": "intake.structured_claim.estimated_severity",
+                "operator": "equals",
+                "value": "High"
+              }
+            ]
+          },
+          "adjustment": {
+            "type": "subtract",
+            "value": 5
+          },
+          "enabled": true
+        }
+      ],
+      "min_value": 0,
+      "max_value": 100
+    },
+    "customer_satisfaction": {
+      "enabled": true,
+      "base_score": 80,
+      "rules": [
+        {
+          "id": "cs-001",
+          "name": "Prompt Initial Response",
+          "priority": 1,
+          "conditions": {
+            "operator": "AND",
+            "criteria": [
+              {
+                "field": "triage.processing_time_days",
+                "operator": "less_than_or_equal",
+                "value": 1
+              }
+            ]
+          },
+          "adjustment": {
+            "type": "add",
+            "value": 5
+          },
+          "enabled": true
+        },
+        {
+          "id": "cs-002",
+          "name": "Clear Communication Plan (Low Complexity)",
+          "priority": 2,
+          "conditions": {
+            "operator": "AND",
+            "criteria": [
+              {
+                "field": "triage.complexity",
+                "operator": "equals",
+                "value": "Low"
+              }
+            ]
+          },
+          "adjustment": {
+            "type": "add",
+            "value": 5
+          },
+          "enabled": true
+        },
+        {
+          "id": "cs-003",
+          "name": "Timeline Communicated (Good Documentation)",
+          "priority": 3,
+          "conditions": {
+            "operator": "AND",
+            "criteria": [
+              {
+                "field": "evidence.evidence_quality",
+                "operator": "greater_than_or_equal",
+                "value": 5
+              }
+            ]
+          },
+          "adjustment": {
+            "type": "add",
+            "value": 5
+          },
+          "enabled": true
+        },
+        {
+          "id": "cs-004",
+          "name": "Delayed Response (>24h)",
+          "priority": 4,
+          "conditions": {
+            "operator": "AND",
+            "criteria": [
+              {
+                "field": "triage.processing_time_days",
+                "operator": "greater_than",
+                "value": 1
+              }
+            ]
+          },
+          "adjustment": {
+            "type": "subtract",
+            "value": 10
+          },
+          "enabled": true
+        },
+        {
+          "id": "cs-005",
+          "name": "Complex Process",
+          "priority": 5,
+          "conditions": {
+            "operator": "AND",
+            "criteria": [
+              {
+                "field": "triage.complexity",
+                "operator": "equals",
+                "value": "High"
+              }
+            ]
+          },
+          "adjustment": {
+            "type": "subtract",
+            "value": 5
+          },
+          "enabled": true
+        },
+        {
+          "id": "cs-006",
+          "name": "High Severity Impact",
+          "priority": 6,
+          "conditions": {
+            "operator": "AND",
+            "criteria": [
+              {
+                "field": "intake.structured_claim.estimated_severity",
+                "operator": "equals",
+                "value": "High"
+              }
+            ]
+          },
+          "adjustment": {
+            "type": "subtract",
+            "value": 5
+          },
+          "enabled": true
+        }
+      ],
+      "min_value": 0,
+      "max_value": 100
+    }
+  }
+}

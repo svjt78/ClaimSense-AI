@@ -1,0 +1,57 @@
+{
+  "model_type": "Gradient Boosting Regressor",
+  "target": "fraud_risk",
+  "n_features": 17,
+  "n_train_samples": 400,
+  "n_test_samples": 100,
+  "metrics": {
+    "train_mae": 2.8192311971977984,
+    "test_mae": 8.19430982432694,
+    "train_rmse": 3.7071763623775515,
+    "test_rmse": 10.924066747062234,
+    "train_r2": 0.9272858818787353,
+    "test_r2": 0.5478319371347209
+  },
+  "top_features": [
+    {
+      "feature": "time_to_report",
+      "mean_shap_value": 4.642804879002497
+    },
+    {
+      "feature": "prior_claims",
+      "mean_shap_value": 3.134850906605327
+    },
+    {
+      "feature": "claim_value",
+      "mean_shap_value": 2.227113834790575
+    },
+    {
+      "feature": "policy_age_months",
+      "mean_shap_value": 1.887532002248788
+    },
+    {
+      "feature": "doc_completeness",
+      "mean_shap_value": 1.3515691936933707
+    },
+    {
+      "feature": "evidence_quality",
+      "mean_shap_value": 1.1674784555315982
+    },
+    {
+      "feature": "witness_count",
+      "mean_shap_value": 0.9065410600529537
+    },
+    {
+      "feature": "complexity_encoded",
+      "mean_shap_value": 0.8809868990823629
+    },
+    {
+      "feature": "loss_Liability",
+      "mean_shap_value": 0.3457112310260232
+    },
+    {
+      "feature": "injury_severity",
+      "mean_shap_value": 0.2358755529588347
+    }
+  ]
+}

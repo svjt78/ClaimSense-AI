@@ -1,0 +1,57 @@
+{
+  "model_type": "Gradient Boosting Regressor",
+  "target": "litigation_probability",
+  "n_features": 18,
+  "n_train_samples": 400,
+  "n_test_samples": 100,
+  "metrics": {
+    "train_mae": 3.555487222848463,
+    "test_mae": 8.306145481418444,
+    "train_rmse": 4.6010369667016215,
+    "test_rmse": 10.8393576010948,
+    "train_r2": 0.943719395892616,
+    "test_r2": 0.6490147418776737
+  },
+  "top_features": [
+    {
+      "feature": "attorney_involved",
+      "mean_shap_value": 8.36105207986776
+    },
+    {
+      "feature": "liability_clarity",
+      "mean_shap_value": 5.148063396044287
+    },
+    {
+      "feature": "multiple_parties",
+      "mean_shap_value": 4.390021804208448
+    },
+    {
+      "feature": "coverage_disputed",
+      "mean_shap_value": 3.947457663460783
+    },
+    {
+      "feature": "claim_value",
+      "mean_shap_value": 2.3832976081144404
+    },
+    {
+      "feature": "witness_count",
+      "mean_shap_value": 1.0190793720628382
+    },
+    {
+      "feature": "policy_age_months",
+      "mean_shap_value": 0.9935537034886118
+    },
+    {
+      "feature": "evidence_quality",
+      "mean_shap_value": 0.9570417693435823
+    },
+    {
+      "feature": "severity_encoded",
+      "mean_shap_value": 0.6631217167901728
+    },
+    {
+      "feature": "loss_Liability",
+      "mean_shap_value": 0.46450342718754106
+    }
+  ]
+}
